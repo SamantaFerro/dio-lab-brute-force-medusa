@@ -1,0 +1,9 @@
+root
+daemon
+bin
+sys
+nobody
+msfadmin
+user
+service
+postgres
