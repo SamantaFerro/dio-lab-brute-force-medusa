@@ -96,4 +96,3 @@ Para proteger ambientes corporativos contra os vetores explorados neste laborat�
   * Desativar o protocolo **FTP** em texto claro e substituí-lo por **SFTP** ou **FTPS**.
   * Restringir sessões nulas (*Null Sessions*) no **SMB** para impedir a enumeração anónima de utilizadores e desativar o SMBv1.
 * **Monitorização e SIEM:** Centralizar logs de autenticação para alertar a equipa de SOC sobre picos de falhas de login ou tentativas simultâneas em múltiplas contas (assinatura típica de *Password Spraying*).
-
