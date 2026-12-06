@@ -27,14 +27,16 @@ Este repositório documenta a execução prática de testes de intrusão focados
 ### 1. Validação de Conectividade e Mapeamento de Portas
 Após validar a comunicação via ICMP (`ping`), foi realizada uma varredura com o **Nmap** para identificar serviços ativos e versões:
 
-![Conectividade Ping](./Imagens/01-ping-conectividade.png)
+<img width="698" height="552" alt="01-ping-conectividade" src="https://github.com/user-attachments/assets/a543e92d-8d9d-4189-9d5a-611caa0e1eb9" />
+
 
 ```bash
 nmap -sV 192.168.56.101
 ```
 * **Serviços críticos identificados:** Porta `21/tcp` (vsftpd 2.3.4), Porta `80/tcp` (Apache/DVWA) e Portas `139/445` (Samba SMB).
 
-![Reconhecimento Nmap](./Imagens/02-nmap-reconhecimento.png)
+<img width="657" height="535" alt="02-nmap-reconhecimento" src="https://github.com/user-attachments/assets/adaa050e-d183-49c5-83d8-401a8943db4a" />
+
 
 ### 2. Criação das Wordlists Customizadas
 Foram criadas listas focadas (`users.txt`, `passwords.txt` e `smb_users.txt`) contendo credenciais padrão e senhas fracas comuns para otimizar o tempo de execução em laboratório.
@@ -50,7 +52,8 @@ medusa -h 192.168.56.101 -U users.txt -P passwords.txt -M ftp
 ```
 * **Resultado:** Credencial válida identificada (`msfadmin` : `msfadmin`).
 
-![Ataque FTP Medusa](./Imagens/03-medusa-ftp.png)
+<img width="685" height="542" alt="03-medusa-ftp" src="https://github.com/user-attachments/assets/b25884ef-3704-4719-80cc-142d5e8111cb" />
+
 
 ---
 
@@ -64,7 +67,8 @@ hydra -L users.txt -P passwords.txt 192.168.56.101 http-get-form "/dvwa/vulnerab
 ```
 * **Resultado:** Credencial administrativa comprometida (`admin` : `password`).
 
-![Ataque Web DVWA](./Imagens/04-web-dvwa.png)
+<img width="646" height="517" alt="04-web-dvwa" src="https://github.com/user-attachments/assets/b9387fc1-0f38-4f51-be12-61f57d7cd0bf" />
+
 
 ---
 
@@ -81,7 +85,8 @@ Para evitar bloqueios de conta (*Account Lockout*), aplicou-se a técnica de **P
    ```
 * **Resultado:** Acesso administrativo confirmado (`User: msfadmin`, `Password: msfadmin`, `ADMIN$ - Access Allowed`).
 
-![Password Spraying SMB](./Imagens/06-medusa-smb-spraying.png)
+<img width="650" height="513" alt="06-medusa-smb-spraying" src="https://github.com/user-attachments/assets/8013447b-5448-4153-a2be-989f69cdb266" />
+
 
 ---
 
