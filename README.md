@@ -27,14 +27,14 @@ Este repositório documenta a execução prática de testes de intrusão focados
 ### 1. Validação de Conectividade e Mapeamento de Portas
 Após validar a comunicação via ICMP (`ping`), foi realizada uma varredura com o **Nmap** para identificar serviços ativos e versões:
 
-![Conectividade Ping](Imagens/01-ping-conectividade.png)
+![Conectividade Ping](https://githubusercontent.com)
 
 ```bash
 nmap -sV 192.168.56.101
 ```
 * **Serviços críticos identificados:** Porta `21/tcp` (vsftpd 2.3.4), Porta `80/tcp` (Apache/DVWA) e Portas `139/445` (Samba SMB).
 
-![Reconhecimento Nmap](Imagens/02-nmap-reconhecimento.png)
+![Reconhecimento Nmap](https://githubusercontent.com)
 
 ### 2. Criação das Wordlists Customizadas
 Foram criadas listas focadas (`users.txt`, `passwords.txt` e `smb_users.txt`) contendo credenciais padrão e senhas fracas comuns para otimizar o tempo de execução em laboratório.
@@ -50,7 +50,7 @@ medusa -h 192.168.56.101 -U users.txt -P passwords.txt -M ftp
 ```
 * **Resultado:** Credencial válida identificada (`msfadmin` : `msfadmin`).
 
-![Ataque FTP Medusa](Imagens/03-medusa-ftp.png)
+![Ataque FTP Medusa](https://githubusercontent.com)
 
 ---
 
@@ -64,7 +64,7 @@ hydra -L users.txt -P passwords.txt 192.168.56.101 http-get-form "/dvwa/vulnerab
 ```
 * **Resultado:** Credencial administrativa comprometida (`admin` : `password`).
 
-![Ataque Web DVWA](Imagens/04-web-dvwa.png)
+![Ataque Web DVWA](https://githubusercontent.com)
 
 ---
 
@@ -81,7 +81,7 @@ Para evitar bloqueios de conta (*Account Lockout*), aplicou-se a técnica de **P
    ```
 * **Resultado:** Acesso administrativo confirmado (`User: msfadmin`, `Password: msfadmin`, `ADMIN$ - Access Allowed`).
 
-![Password Spraying SMB](Imagens/06-medusa-smb-spraying.png)
+![Password Spraying SMB](https://githubusercontent.com)
 
 ---
 
